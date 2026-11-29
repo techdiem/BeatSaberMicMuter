@@ -46,6 +46,16 @@ namespace MicMuter.UI {
             }
         }
 
+        [UIValue("zero-volume")]
+        protected bool ZeroVolumeOnMute {
+            get => _settings.ZeroVolumeOnMute;
+            set {
+                _settings.ZeroVolumeOnMute = value;
+                //Apply to the current state right away
+                MicDeviceUtils.SetMicMute(MicDeviceUtils.GetMuteStatus());
+            }
+        }
+
         [UIValue("micdevice-options")]
         public List<object> micSelectOptions = MicDeviceUtils.micSelectOptions;
 

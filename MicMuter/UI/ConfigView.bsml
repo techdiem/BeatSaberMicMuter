@@ -6,6 +6,9 @@
     </horizontal>
     <dropdown-list-setting options="micdevice-options" text="Microphone" value="micdevice-value" apply-on-change="true" font-color='yellow'
                   hover-hint="Select your microphone here. Make sure that every name only exists once."/>
+    <bool-setting text="Set the mic volume to 0% when muted" value="zero-volume" apply-on-change="true"
+                  hover-hint="Also set the mic volume to 0% while muted, for devices that still pick up audio when muted."/>
+    <horizontal pref-height='5'/>
     
     <settings-submenu text='Automatic mute'>
       <settings-container>

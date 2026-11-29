@@ -19,6 +19,7 @@ Please restart the game once after the first start with this mod installed, else
 You can configure the plugin using the  `Settings (⚙) -> Mod Settings -> MicMuter` menu.
 
 * Microphone: Select your microphone here. Make sure that every name only exists once on your system.
+* Set the mic volume to 0% when muted: Also set the microphone volume to 0% while muted and restore it afterwards. Useful for devices that still pick up audio when muted (e.g. Oculus Virtual Audio Device)
 ### Submenu: Automatic mute
 * Enabled in singleplayer/party/campaign: Enable automatic muting in every gamemode except multiplayer (singleplayer, party, campaign)
 * Enabled in multiplayer: Enable automatic muting in multiplayer (online)
