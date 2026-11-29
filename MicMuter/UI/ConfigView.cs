@@ -4,13 +4,34 @@ using System.Collections.Generic;
 using BeatSaberMarkupLanguage;
 using BeatSaberMarkupLanguage.Util;
 using BeatSaberMarkupLanguage.Attributes;
+using BeatSaberMarkupLanguage.Components.Settings;
+using HMUI;
+using IPA.Utilities;
 using MicMuter.Configuration;
 using TMPro;
+using UnityEngine;
 
 namespace MicMuter.UI {
     public class ConfigView : PersistentSingleton<ConfigView> { 
+        //Extra width for the microphone dropdown, taken from the empty space next to its label
+        private const float MicDropdownExtraWidth = 32f;
 
         private PluginConfig _settings = PluginConfig.Instance;
+
+        [UIComponent("micdevice-dropdown")]
+        private DropDownListSetting micDeviceDropdown;
+
+        [UIAction("#post-parse")]
+        protected void PostParse() {
+            //Device names are long: widen the dropdown to the left and keep the selected name on one line
+            SimpleTextDropdown dropdown = micDeviceDropdown.Dropdown;
+            var rect = (RectTransform)dropdown.transform;
+            rect.offsetMin = new Vector2(rect.offsetMin.x - MicDropdownExtraWidth, rect.offsetMin.y);
+
+            var text = dropdown.GetField<TextMeshProUGUI, SimpleTextDropdown>("_text");
+            text.textWrappingMode = TextWrappingModes.NoWrap;
+            text.overflowMode = TextOverflowModes.Ellipsis;
+        }
 
         [UIValue("single-enabled")]
         protected bool SingleEnabled {
