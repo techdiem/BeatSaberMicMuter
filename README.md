@@ -4,7 +4,7 @@ A Beat Saber mod for muting your micrphone system-wide in some ways:
 * Push-to-talk, push-to-mute, push-to-toggle
 * Floating mute button that is always visible except during play.
 
-Tested with **Beat Saber 1.42.3**
+Tested with **Beat Saber 1.44.1**
 
 ## Installation
 * Required dependencies (can be installed using Mod Assistant)
