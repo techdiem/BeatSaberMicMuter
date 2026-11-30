@@ -44,7 +44,8 @@ namespace MicMuter.Configuration
         /// </summary>
         public virtual void Changed()
         {
-            if (IgnoreChanges)
+            //Instance is still null while BSIPA loads the config, the start state is applied in MicDeviceUtils.Setup()
+            if (IgnoreChanges || Instance == null)
             {
                 return;
             }

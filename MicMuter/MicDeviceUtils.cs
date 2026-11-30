@@ -23,6 +23,17 @@ namespace MicMuter {
             //Load microphone device
             UpdateMicrophoneList();
             SelectConfiguredMic(PluginConfig.Instance.MicDeviceID);
+
+            //Mute when push-to-talk mode is used
+            if (PluginConfig.Instance.PTTEnabled)
+            {
+                SetMicMute(PluginConfig.Instance.PTTActionMode == "Push-to-talk");
+            }
+            else
+            {
+                //Restores the volume if the game was closed while muted
+                SetMicMute(GetMuteStatus());
+            }
         }
 
         public static void UpdateMicrophoneList() {
