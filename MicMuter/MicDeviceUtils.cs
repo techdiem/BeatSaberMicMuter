@@ -93,12 +93,14 @@ namespace MicMuter {
                 }
                 if (devicePresent)
                 {
+                    string previousID = microphone?.DeviceID;
                     microphone = enumerator.GetDevice(micDeviceID);
-                    if (microphone.DeviceID == micDeviceID)
+                    //Devices are checked on every config change, only log when the device actually changes
+                    if (previousID == null)
                     {
                         Plugin.Log.Info($"Using device from config: {microphone.FriendlyName}");
                     }
-                    else
+                    else if (previousID != micDeviceID)
                     {
                         Plugin.Log.Info($"Switching device to {microphone.FriendlyName}");
                     }
