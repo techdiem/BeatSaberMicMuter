@@ -167,7 +167,7 @@
     <EmbeddedResource Include="UI\MuteButtonWindow.bsml" />
   </ItemGroup>
   <ItemGroup>
-      <PackageReference Include="ILRepack.MSBuild.Task">
+    <PackageReference Include="ILRepack.MSBuild.Task">
       <Version>2.0.13</Version>
       <IncludeAssets>build</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>

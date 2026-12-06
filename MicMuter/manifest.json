@@ -3,7 +3,7 @@
   "id": "MicMuter",
   "name": "MicMuter",
   "author": "TechDiem",
-  "version": "1.4.2",
+  "version": "1.5.0",
   "description": "Mutes your microphone when ingame",
   "gameVersion": "1.44.1",
   "dependsOn": {
