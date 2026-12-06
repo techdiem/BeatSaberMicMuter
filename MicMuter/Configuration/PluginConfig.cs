@@ -8,8 +8,15 @@ namespace MicMuter.Configuration
 {
     internal class PluginConfig
     {
+        //Set while the mod writes its own state, so Changed() doesn't react to it
+        internal static bool IgnoreChanges;
+
         public static PluginConfig Instance { get; set; }
         public virtual string MicDeviceID { get; set; } = "";
+
+        //Volume to 0% while muted
+        public virtual bool ZeroVolumeOnMute { get; set; } = false;
+        public virtual float SavedMicVolume { get; set; } = -1f;
 
         //Automatic mute
         public virtual bool SingleEnabled { get; set; } = true;
@@ -37,6 +44,12 @@ namespace MicMuter.Configuration
         /// </summary>
         public virtual void Changed()
         {
+            //Instance is still null while BSIPA loads the config, the start state is applied in MicDeviceUtils.Setup()
+            if (IgnoreChanges || Instance == null)
+            {
+                return;
+            }
+
             if (MicDeviceID != "")
             {
                 //Update audio device

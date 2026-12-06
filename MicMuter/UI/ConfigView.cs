@@ -4,13 +4,26 @@ using System.Collections.Generic;
 using BeatSaberMarkupLanguage;
 using BeatSaberMarkupLanguage.Util;
 using BeatSaberMarkupLanguage.Attributes;
+using BeatSaberMarkupLanguage.Components.Settings;
+using HMUI;
+using IPA.Utilities;
 using MicMuter.Configuration;
 using TMPro;
 
 namespace MicMuter.UI {
     public class ConfigView : PersistentSingleton<ConfigView> { 
-
         private PluginConfig _settings = PluginConfig.Instance;
+
+        [UIComponent("micdevice-dropdown")]
+        private DropDownListSetting micDeviceDropdown;
+
+        [UIAction("#post-parse")]
+        protected void PostParse() {
+            //Device names are long: keep the selected name on one line (the width is set in the bsml)
+            var text = micDeviceDropdown.Dropdown.GetField<TextMeshProUGUI, SimpleTextDropdown>("_text");
+            text.textWrappingMode = TextWrappingModes.NoWrap;
+            text.overflowMode = TextOverflowModes.Ellipsis;
+        }
 
         [UIValue("single-enabled")]
         protected bool SingleEnabled {
@@ -43,6 +56,16 @@ namespace MicMuter.UI {
             }
             set {
                 _settings.MicDeviceID = MicDeviceUtils.micDeviceList[value as string];
+            }
+        }
+
+        [UIValue("zero-volume")]
+        protected bool ZeroVolumeOnMute {
+            get => _settings.ZeroVolumeOnMute;
+            set {
+                _settings.ZeroVolumeOnMute = value;
+                //Apply to the current state right away
+                MicDeviceUtils.SetMicMute(MicDeviceUtils.GetMuteStatus());
             }
         }
 
