@@ -65,7 +65,7 @@ namespace MicMuter {
             BSMLSettings.Instance.AddSettingsMenu("MicMuter", "MicMuter.UI.ConfigView.bsml", ConfigView.instance);
         }
 
-        private void BSEvents_lateMenuSceneLoadedFresh(ScenesTransitionSetupDataSO obj) {
+        private void BSEvents_lateMenuSceneLoadedFresh(ScenesTransitionSetupData obj) {
             startupReady = true;
             if (PluginConfig.Instance.ScreenEnabled) {
                 //Floating mute button

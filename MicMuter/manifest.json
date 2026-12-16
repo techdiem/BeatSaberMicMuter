@@ -3,13 +3,13 @@
   "id": "MicMuter",
   "name": "MicMuter",
   "author": "TechDiem",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Mutes your microphone when ingame",
-  "gameVersion": "1.44.1",
+  "gameVersion": "1.47.0",
   "dependsOn": {
     "BSIPA": "^4.3.7",
     "BeatSaberMarkupLanguage": "^1.14.1",
-    "BS Utils": "^1.14.3"
+    "BS Utils": "^1.14.4"
   },
   "links":{
     "project-home": "https://github.com/techdiem/BeatSaberMicMuter",

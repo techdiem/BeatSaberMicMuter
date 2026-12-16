@@ -44,7 +44,7 @@ namespace MicMuter.UI {
             }
         }
 
-        private void BSEvents_earlyMenuSceneLoadedFresh(ScenesTransitionSetupDataSO obj) {
+        private void BSEvents_earlyMenuSceneLoadedFresh(ScenesTransitionSetupData obj) {
             if (MuteButtonScreen != null) {
                 UnityEngine.Object.Destroy(MuteButtonScreen.gameObject);
                 MuteButtonScreen = null;

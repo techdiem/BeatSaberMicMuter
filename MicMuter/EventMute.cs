@@ -7,7 +7,7 @@ using BS_Utils.Utilities;
 
 namespace MicMuter {
     public static class EventMute {
-        public static IMultiplayerSessionManager<IConnectedPlayer> SessionManager;
+        public static BeatSaberMultiplayerSessionManager SessionManager;
         private static bool onlineActivated = false;
         private static bool mpconnected = false;
 
@@ -30,9 +30,10 @@ namespace MicMuter {
             }
 
             //Get Multiplayer Session Manager
-            SessionManager = Resources.FindObjectsOfTypeAll<MonoBehaviour>()
-                .OfType<IMultiplayerSessionManager<IConnectedPlayer>>()
-                .FirstOrDefault();
+            SessionManager = Resources.FindObjectsOfTypeAll<BeatSaberMultiplayerSessionManager>()
+                .FirstOrDefault(sm => sm != null && sm.gameObject.activeInHierarchy)
+                ?? Resources.FindObjectsOfTypeAll<BeatSaberMultiplayerSessionManager>()
+                    .FirstOrDefault();
 
             if (SessionManager == null) {
                 Plugin.Log.Critical("Can't get Multiplayer SessionManager!");

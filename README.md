@@ -4,12 +4,12 @@ A Beat Saber mod for muting your micrphone system-wide in some ways:
 * Push-to-talk, push-to-mute, push-to-toggle
 * Floating mute button that is always visible except during play.
 
-Tested with **Beat Saber 1.44.1**
+Tested with **Beat Saber 1.47.0**
 
 ## Installation
 * Required dependencies (can be installed using Mod Assistant)
     * BeatSaberMarkupLanguage v1.14.1+
-    * BS_Utils v1.14.3+
+    * BS_Utils v1.14.4+
 * Mod installation
     * Download the latest DLL from the [Releases](https://github.com/techdiem/BeatSaberMicMuter/releases/latest) page and copy it into your Plugins folder.
     * You should see a MicMuter entry in the Mod Settings menu when installed.
